@@ -1,0 +1,36 @@
+pipeline {
+    agent {
+        docker {
+            image 'ium-lab8:1.0'
+            args '-u root'
+        }
+    }
+
+    options {
+        skipDefaultCheckout(true)
+    }
+
+    environment {
+        DATA_PATH = 'data/wine.csv'
+        TARGET_COLUMN = 'target'
+        TEST_SIZE = '0.2'
+        RANDOM_SEED = '42'
+        MODEL_PATH = 'model.pkl'
+        MODEL_TYPE = 'logistic_regression'
+        MODEL_MAX_ITER = '1000'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'python --version'
+            }
+        }
+    }
+}
