@@ -22,13 +22,15 @@ def setting(name):
 
 
 def build_model(max_iter, seed):
-    return Pipeline([
-        ("scaler", StandardScaler()),
-        (
-            "classifier",
-            LogisticRegression(max_iter=max_iter, random_state=seed),
-        ),
-    ])
+    return Pipeline(
+        [
+            ("scaler", StandardScaler()),
+            (
+                "classifier",
+                LogisticRegression(max_iter=max_iter, random_state=seed),
+            ),
+        ]
+    )
 
 
 def main():

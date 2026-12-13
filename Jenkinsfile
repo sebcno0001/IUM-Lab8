@@ -33,5 +33,18 @@ pipeline {
                 sh 'uv pip install -r requirements.txt'
             }
         }
+
+        stage('Lint') {
+            steps {
+                sh 'uv run ruff format --check .'
+                sh 'uv run ruff check .'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'uv run pytest'
+            }
+        }
     }
 }

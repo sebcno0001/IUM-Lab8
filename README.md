@@ -14,6 +14,10 @@ docker build -t ium-lab8:1.0 .
 
 Projekt korzysta z pliku `requirements.txt`, dlatego etap `Build` tworzy środowisko poleceniem `uv venv` i instaluje pakiety przez `uv pip install`. Narzędzie `uv` wykonuje to samo zadanie co `pip`, ale szybciej rozwiązuje i instaluje zależności.
 
+## Zadanie 3 - lint i testy
+
+Etap `Lint` sprawdza formatowanie i reguły Ruff przed uruchomieniem testów. Umieszczenie go wcześniej pozwala szybko zatrzymać pipeline przy prostym błędzie stylu, bez wykonywania dłuższych testów.
+
 ## Uruchomienie lokalne
 
 ```bash

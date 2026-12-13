@@ -28,10 +28,12 @@ def test_load_data_rejects_missing_target(tmp_path):
 
 
 def test_split_data_preserves_all_rows():
-    data = pd.DataFrame({
-        "feature": range(10),
-        "target": [0, 1] * 5,
-    })
+    data = pd.DataFrame(
+        {
+            "feature": range(10),
+            "target": [0, 1] * 5,
+        }
+    )
 
     X_train, X_test, y_train, y_test = split_data(data, 0.2, 42)
 
