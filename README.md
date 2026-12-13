@@ -10,6 +10,10 @@ Pipeline korzysta z obrazu `ium-lab8:1.0` i rozpoczyna pracę od pobrania kodu. 
 docker build -t ium-lab8:1.0 .
 ```
 
+## Zadanie 2 - instalacja zależności
+
+Projekt korzysta z pliku `requirements.txt`, dlatego etap `Build` tworzy środowisko poleceniem `uv venv` i instaluje pakiety przez `uv pip install`. Narzędzie `uv` wykonuje to samo zadanie co `pip`, ale szybciej rozwiązuje i instaluje zależności.
+
 ## Uruchomienie lokalne
 
 ```bash

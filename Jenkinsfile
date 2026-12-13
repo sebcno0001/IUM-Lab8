@@ -29,7 +29,8 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh 'python --version'
+                sh 'uv venv'
+                sh 'uv pip install -r requirements.txt'
             }
         }
     }
