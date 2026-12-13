@@ -18,6 +18,10 @@ Projekt korzysta z pliku `requirements.txt`, dlatego etap `Build` tworzy środow
 
 Etap `Lint` sprawdza formatowanie i reguły Ruff przed uruchomieniem testów. Umieszczenie go wcześniej pozwala szybko zatrzymać pipeline przy prostym błędzie stylu, bez wykonywania dłuższych testów.
 
+## Zadanie 4 - job Pipeline
+
+Job `lab8-pipeline` jest typu Pipeline i pobiera definicję z pliku `Jenkinsfile` przez opcję `Pipeline script from SCM`.
+
 ## Uruchomienie lokalne
 
 ```bash
