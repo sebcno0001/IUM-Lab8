@@ -44,7 +44,14 @@ pipeline {
         stage('Test') {
             steps {
                 sh 'uv run pytest'
+                sh 'uv run python src/train.py'
             }
+        }
+    }
+
+    post {
+        success {
+            archiveArtifacts artifacts: 'model.pkl', fingerprint: true
         }
     }
 }

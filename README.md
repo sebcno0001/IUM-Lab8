@@ -26,6 +26,10 @@ Job `lab8-pipeline` jest typu Pipeline i pobiera definicję z pliku `Jenkinsfile
 
 Sprawdziłem działanie zasady fail-fast przez dwa osobne uruchomienia. Błąd formatowania zatrzymał wykonanie na etapie `Lint`, więc testy nie zostały uruchomione. Po poprawieniu formatowania dodałem błędną asercję w teście. W drugim uruchomieniu `Lint` zakończył się poprawnie, a pipeline zatrzymał się na etapie `Test`. Dzięki temu błąd jest widoczny od razu w etapie, którego dotyczy.
 
+## Zadanie 6 - archiwizacja modelu
+
+Po poprawnym przejściu testów uruchamiany jest trening i zapisywany plik `model.pkl`. Blok `post` z warunkiem `success` archiwizuje model tylko wtedy, gdy wszystkie etapy zakończą się powodzeniem. Niepoprawny build nie udostępnia więc pliku, którego wyniku nie można uznać za wiarygodny.
+
 ## Uruchomienie lokalne
 
 ```bash
