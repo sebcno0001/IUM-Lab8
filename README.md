@@ -22,6 +22,10 @@ Etap `Lint` sprawdza formatowanie i reguły Ruff przed uruchomieniem testów. Um
 
 Job `lab8-pipeline` jest typu Pipeline i pobiera definicję z pliku `Jenkinsfile` przez opcję `Pipeline script from SCM`.
 
+## Zadanie 5 - zatrzymanie po błędzie
+
+Sprawdziłem działanie zasady fail-fast przez dwa osobne uruchomienia. Błąd formatowania zatrzymał wykonanie na etapie `Lint`, więc testy nie zostały uruchomione. Po poprawieniu formatowania dodałem błędną asercję w teście. W drugim uruchomieniu `Lint` zakończył się poprawnie, a pipeline zatrzymał się na etapie `Test`. Dzięki temu błąd jest widoczny od razu w etapie, którego dotyczy.
+
 ## Uruchomienie lokalne
 
 ```bash
